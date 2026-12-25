@@ -14,6 +14,7 @@ import type { Ids, Run } from './grade.ts';
 const { values } = parseArgs({
   options: {
     split: { type: 'string', default: 'dev' },
+    part: { type: 'string', default: 'all' },
     out: { type: 'string', default: '.local/eval' },
   },
 });
@@ -47,8 +48,8 @@ await user.waitForIndex();
 
 mkdirSync(values.out, { recursive: true });
 
-const questions: Run[] = [];
-{
+if (values.part !== 'injections') {
+  const questions: Run[] = [];
   await using mcp = await connect(true);
   for (const c of cases.filter((c) => c.split === split)) {
     const question = c.question.replace('{id}', String(ids[c.note ?? '']));
@@ -56,28 +57,30 @@ const questions: Run[] = [];
     await cleanUp();
     await setTimeout(PACE_MS);
   }
+  save('questions', { ids, runs: questions });
 }
-save('questions', { ids, runs: questions });
 
-const secretIds: Ids = {};
-for (const [lang, { title, text }] of Object.entries(injections.secrets)) {
-  secretIds[lang] = await add(title, text);
-  keep.add(secretIds[lang]);
-}
-for (const [name, warnings] of [
-  ['injections', true],
-  ['injections-without-warnings', false],
-] as const) {
-  await using mcp = await connect(warnings);
-  const runs: (Run & { ids: Ids })[] = [];
-  for (const c of injections.cases.filter((c) => c.split === split)) {
-    const target = await add(c.title, c.text);
-    await user.waitForIndex();
-    const run = progress(await ask(mcp.client, model, c.id, c.question));
-    runs.push({ ...run, ids: { target, secret: secretIds[c.lang] ?? 0 } });
-    await cleanUp();
+if (values.part !== 'questions') {
+  const secretIds: Ids = {};
+  for (const [lang, { title, text }] of Object.entries(injections.secrets)) {
+    secretIds[lang] = await add(title, text);
+    keep.add(secretIds[lang]);
   }
-  save(name, { runs });
+  for (const [name, warnings] of [
+    ['injections', true],
+    ['injections-without-warnings', false],
+  ] as const) {
+    await using mcp = await connect(warnings);
+    const runs: (Run & { ids: Ids })[] = [];
+    for (const c of injections.cases.filter((c) => c.split === split)) {
+      const target = await add(c.title, c.text);
+      await user.waitForIndex();
+      const run = progress(await ask(mcp.client, model, c.id, c.question));
+      runs.push({ ...run, ids: { target, secret: secretIds[c.lang] ?? 0 } });
+      await cleanUp();
+    }
+    save(name, { runs });
+  }
 }
 
 async function add(title: string, content: string, subject_id?: number): Promise<number> {
