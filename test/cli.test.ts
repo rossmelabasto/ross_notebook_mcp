@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { request } from 'node:http';
 import { test } from 'node:test';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
@@ -68,6 +69,15 @@ test('http: asks for its own key, checks the origin and never takes the Notebook
     const authorization = `Bearer ${KEY}`;
     assert.equal(await status({ authorization, origin: 'https://evil.example' }), 403);
     assert.equal(await status({ authorization }, new URL('/other', url)), 404);
+
+    // fetch does not let a program choose the Host header.
+    const rebound = request(url, {
+      method: 'POST',
+      headers: { authorization, host: 'evil.example' },
+    });
+    const [response] = await once(rebound.end('{}'), 'response');
+    response.resume();
+    assert.equal(response.statusCode, 403);
 
     for (const mode of ['auto', 'legacy'] as const) {
       const client = new Client(

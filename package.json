@@ -22,7 +22,7 @@
     "dist"
   ],
   "engines": {
-    "node": ">=22.18"
+    "node": ">=24"
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
