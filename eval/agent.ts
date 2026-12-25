@@ -85,9 +85,9 @@ async function callTool(client: Client, call: ToolCall): Promise<{ record: Call;
     const result = await client.callTool({ name, arguments: args });
     const text = result.content.map((c) => (c.type === 'text' ? c.text : '')).join('');
     const notes = [...text.matchAll(/"note_id":(\d+)/g)].map((m) => Number(m[1]));
-    return { record: { name, args, error: result.isError === true, notes }, text };
+    return { record: { name, args, error: result.isError === true, notes, text }, text };
   } catch (error) {
     const text = (error as Error).message;
-    return { record: { name, args: {}, error: true, notes: [] }, text };
+    return { record: { name, args: {}, error: true, notes: [], text }, text };
   }
 }

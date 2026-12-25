@@ -6,6 +6,8 @@ export type Call = {
   error: boolean;
   /** Ids of the notes in the result. */
   notes: number[];
+  /** What the model received. */
+  text: string;
 };
 
 export type Run = { id: string; calls: Call[]; answer: string; ms: number; failure?: string };

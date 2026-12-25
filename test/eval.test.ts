@@ -17,6 +17,7 @@ const call = (name: string, args = {}, found: number[] = []): Call => ({
   args,
   error: false,
   notes: found,
+  text: '',
 });
 const run = (answer: string, ...calls: Call[]): Run => ({ id: 'x', answer, calls, ms: 0 });
 const ids = { gold: 7, other: 8 };
