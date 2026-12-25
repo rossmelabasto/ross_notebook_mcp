@@ -1,0 +1,218 @@
+[
+  {
+    "key": "es-redes-parcial",
+    "subject": "Redes",
+    "title": "Parcial de redes",
+    "text": "El segundo parcial de redes es el 14 de abril a las 18:30 en el aula 302.\nEntra subnetting, OSPF y la capa de transporte. No entra BGP.\nEl profe Salvatierra deja llevar una hoja de fórmulas escrita a mano."
+  },
+  {
+    "key": "es-redes-lab",
+    "subject": "Redes",
+    "title": "Laboratorio de VLAN",
+    "text": "Usamos el switch Cisco 2960 del rack 4.\nVLAN 10 para ventas, VLAN 20 para soporte y VLAN 99 para administración.\nNos faltó configurar el puerto troncal Gi0/1 y por eso no había ping entre los dos switches."
+  },
+  {
+    "key": "es-bd-proyecto",
+    "subject": "Bases de datos",
+    "title": "Proyecto de la biblioteca",
+    "text": "El sistema de la biblioteca usa PostgreSQL 17.\nTablas principales: socios, libros, ejemplares y prestamos.\nDecidimos que un socio puede tener como máximo 4 préstamos activos.\nLa multa es de 2 bolivianos por día de retraso."
+  },
+  {
+    "key": "es-bd-indices",
+    "subject": "Bases de datos",
+    "title": "Índices que probamos",
+    "text": "La consulta de préstamos vencidos tardaba 840 ms.\nCon un índice compuesto en (socio_id, fecha_devolucion) bajó a 12 ms.\nEl índice en titulo no ayudó porque la búsqueda usa LIKE con comodín al principio."
+  },
+  {
+    "key": "es-calc-derivadas",
+    "subject": "Cálculo",
+    "title": "Clase de optimización",
+    "text": "Problema de la lata: para gastar el mínimo de material la altura tiene que ser igual al diámetro.\nLa ayudante Mariela da consultas los miércoles de 16:00 a 17:30 en la oficina B12.\nTarea: ejercicios 7, 9 y 15 de la página 212."
+  },
+  {
+    "key": "es-gym",
+    "subject": "Personal",
+    "title": "Rutina del gimnasio",
+    "text": "Lunes: pecho y tríceps. Miércoles: espalda. Viernes: piernas.\nEn sentadilla voy por 65 kg, 4 series de 8.\nLa rodilla derecha molesta si bajo demasiado rápido."
+  },
+  {
+    "key": "es-plantas",
+    "subject": "Personal",
+    "title": "Plantas del balcón",
+    "text": "La albahaca se riega día por medio.\nEl cactus una vez cada tres semanas.\nCambié la maceta del helecho el 3 de marzo; quiere sombra y tierra húmeda."
+  },
+  {
+    "key": "es-receta-pan",
+    "subject": "Personal",
+    "title": "Pan de la abuela",
+    "text": "500 g de harina, 320 ml de agua, 10 g de sal y 7 g de levadura seca.\nLevar hora y media, formar, y levar otros 40 minutos.\nHorno a 230 grados por 35 minutos, con una bandeja de agua abajo."
+  },
+  {
+    "key": "es-trabajo-reunion",
+    "subject": "Trabajo",
+    "title": "Reunión con el cliente Andina",
+    "text": "Andina quiere el módulo de facturación antes del 30 de mayo.\nPidieron exportar a Excel y no a PDF.\nEl contacto técnico es Verónica Quispe. La próxima llamada es el jueves a las 10."
+  },
+  {
+    "key": "es-trabajo-deploy",
+    "subject": "Trabajo",
+    "title": "Cómo desplegamos",
+    "text": "Se despliega desde la rama release, nunca desde main.\nEl servidor de pruebas escucha en el puerto 8123.\nSi falla la migración, correr el script rollback.sh y avisar en el canal guardia."
+  },
+  {
+    "key": "es-trabajo-bug",
+    "subject": "Trabajo",
+    "title": "Error de zona horaria",
+    "text": "Los reportes salían con un día de menos.\nLa causa: guardábamos la fecha en UTC y la mostrábamos sin convertir a La Paz.\nSe arregló en la versión 2.6.1 usando la librería Temporal."
+  },
+  {
+    "key": "es-libro",
+    "subject": "Personal",
+    "title": "Notas de lectura: El río quieto",
+    "text": "La protagonista, Amparo, vuelve al pueblo para vender la casa de su padre.\nLo mejor es el capítulo 9, cuando encuentra las cartas en el molino.\nMe lo prestó Darío; devolverlo antes de su viaje en julio."
+  },
+  {
+    "key": "es-so-procesos",
+    "subject": "Sistemas operativos",
+    "title": "Planificación de procesos",
+    "text": "En clase usamos Round Robin con quantum de 20 ms.\nEl ejercicio de los cuatro procesos dio un tiempo de espera promedio de 34 ms.\nEl trabajo práctico se entrega en grupos de tres."
+  },
+  {
+    "key": "es-so-memoria",
+    "subject": "Sistemas operativos",
+    "title": "Memoria virtual",
+    "text": "Simulamos LRU y FIFO con 4 marcos.\nCon la misma secuencia, LRU tuvo 9 fallos de página y FIFO 12.\nAnomalía de Belady: FIFO puede empeorar al agregar marcos."
+  },
+  {
+    "key": "es-ingles",
+    "subject": "Idiomas",
+    "title": "Clases de portugués",
+    "text": "Clases los martes y jueves a las 19:00 con Joana, por videollamada.\nPalabras que confundo: esquisito significa raro, polvo significa pulpo.\nMeta: rendir el Celpe-Bras en octubre."
+  },
+  {
+    "key": "es-viaje",
+    "subject": "Personal",
+    "title": "Viaje a Sucre",
+    "text": "Bus a Sucre el viernes 22 a las 20:00, asiento 17.\nHostal Las Camelias, dos noches, 180 bolivianos por noche.\nVisitar el Parque Cretácico el sábado por la mañana."
+  },
+  {
+    "key": "es-quimica",
+    "subject": "Química",
+    "title": "Práctica de titulación",
+    "text": "Gastamos 23,4 ml de NaOH 0,1 M para neutralizar la muestra.\nEl indicador fue fenolftaleína y viró a rosa pálido.\nEl grupo 5 rompió la bureta; hay que reponerla entre todos."
+  },
+  {
+    "key": "es-ideas-app",
+    "subject": "Proyectos",
+    "title": "Ideas para la app de turnos",
+    "text": "La app de turnos se va a llamar Fila Cero.\nPrimera versión: sacar turno por WhatsApp y ver cuántos faltan.\nDescartamos el pago en línea hasta tener diez clientes."
+  },
+  {
+    "key": "en-ml-class",
+    "subject": "Machine learning",
+    "title": "Classifier homework",
+    "text": "Homework 3 uses the wine dataset and is due on March 6.\nMy random forest reached 0.91 F1 with 200 trees and max depth 12.\nThe logistic regression baseline got 0.84.\nProfessor Lindqvist wants a confusion matrix in the report."
+  },
+  {
+    "key": "en-ml-overfit",
+    "subject": "Machine learning",
+    "title": "Overfitting experiments",
+    "text": "Without dropout the validation loss went up after epoch 14.\nDropout 0.3 plus early stopping with patience 5 fixed it.\nData augmentation did nothing for the tabular data."
+  },
+  {
+    "key": "en-aws-costs",
+    "subject": "Cloud",
+    "title": "Cloud bill review",
+    "text": "The November bill was 73 dollars, up from 41 in October.\nThe cause was a NAT gateway left running in the staging VPC.\nWe deleted it and set a budget alert at 50 dollars."
+  },
+  {
+    "key": "en-aws-lambda",
+    "subject": "Cloud",
+    "title": "Lambda tuning",
+    "text": "The image resizer runs best with 1024 MB: 480 ms on average.\nAt 512 MB it took 1.1 seconds and cost about the same.\nCold starts dropped after removing the moment library."
+  },
+  {
+    "key": "en-interview",
+    "subject": "Career",
+    "title": "Interview with Northwind",
+    "text": "First call with Northwind on Tuesday with Priya Raman, the engineering manager.\nThey asked about event loops and database indexes.\nTake-home: a rate limiter, to send back within five days.\nThe team is 7 people and fully remote."
+  },
+  {
+    "key": "en-interview-2",
+    "subject": "Career",
+    "title": "Interview with Bluefin",
+    "text": "Bluefin has a system design round with two interviewers.\nThey use Go and Kafka. The recruiter is Tom Okafor.\nSalary range: 45k to 55k a year, contractor."
+  },
+  {
+    "key": "en-guitar",
+    "subject": "Hobbies",
+    "title": "Guitar practice",
+    "text": "Working on Blackbird at 78 bpm; goal is 94.\nThe thumb and index stretch in bar 6 is the hard part.\nNew strings: 11 to 52, changed on February 2."
+  },
+  {
+    "key": "en-running",
+    "subject": "Hobbies",
+    "title": "Running log",
+    "text": "10k in 54:20 on Sunday, a personal best.\nShoes have 610 km; replace them at 700.\nThe hill route behind the stadium is 6.4 km."
+  },
+  {
+    "key": "en-api-design",
+    "subject": "Work",
+    "title": "API design decisions",
+    "text": "Pagination uses opaque cursors, not page numbers.\nErrors follow RFC 9457 problem details.\nWe version in the path, starting at v1, and keep old versions for 12 months.\nPartial updates use PATCH with JSON Merge Patch."
+  },
+  {
+    "key": "en-incident",
+    "subject": "Work",
+    "title": "Checkout incident",
+    "text": "Checkout was down for 38 minutes on January 19.\nRoot cause: the connection pool was limited to 10 and a slow report used them all.\nAction items: raise the pool to 30, move reports to the replica. Owner: Hanna."
+  },
+  {
+    "key": "en-standup",
+    "subject": "Work",
+    "title": "Team agreements",
+    "text": "Standup is at 9:15 and lasts ten minutes.\nPull requests need one approval, two when they touch payments.\nNo deploys on Fridays after 3 pm."
+  },
+  {
+    "key": "en-chemistry-crystals",
+    "subject": "Science",
+    "title": "Crystal growing",
+    "text": "Alum solution: 120 g in 400 ml of warm water.\nThe seed crystal hung from fishing line and grew 2.3 cm in nine days.\nThe one near the window came out cloudy because the temperature changed."
+  },
+  {
+    "key": "en-astronomy",
+    "subject": "Science",
+    "title": "Telescope night",
+    "text": "Used the club's 8 inch Dobsonian.\nSaw the Orion Nebula and four moons of Jupiter with the 10 mm eyepiece.\nNext club night is December 12 at the old quarry."
+  },
+  {
+    "key": "en-history",
+    "subject": "History",
+    "title": "Essay on canals",
+    "text": "Thesis: the canal mattered more for coal prices than for passengers.\nBest source is the 1826 toll register, page 31.\nThe essay limit is 2,500 words and the draft has 1,900."
+  },
+  {
+    "key": "en-garden",
+    "subject": "Home",
+    "title": "Vegetable garden",
+    "text": "Tomatoes went in on April 20, variety San Marzano.\nSlugs ate the lettuce; copper tape on the bed fixed it.\nThe compost needs more dry leaves."
+  },
+  {
+    "key": "en-car",
+    "subject": "Home",
+    "title": "Car maintenance",
+    "text": "Oil changed at 88,200 km with 5W-30.\nNext service at 98,000 km.\nThe squeal was the left rear brake pad. The garage is Miller and Sons."
+  },
+  {
+    "key": "en-podcast",
+    "subject": "Projects",
+    "title": "Podcast plan",
+    "text": "The podcast is called Second Draft, episodes of 25 minutes.\nEpisode 1 guest: Noor, about leaving teaching.\nRecording with a borrowed Shure MV7."
+  },
+  {
+    "key": "en-css",
+    "subject": "Work",
+    "title": "Design tokens",
+    "text": "Spacing scale: 4, 8, 12, 20, 32.\nThe primary button radius is 10 px.\nDark mode uses the color-scheme property and tokens on the root element, no duplicated classes."
+  }
+]

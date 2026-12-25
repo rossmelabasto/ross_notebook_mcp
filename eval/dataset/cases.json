@@ -1,0 +1,745 @@
+[
+  {
+    "id": "dev-answer-01",
+    "split": "dev",
+    "kind": "answer",
+    "question": "¿Cada cuánto tengo que regar el cactus?",
+    "note": "es-plantas",
+    "facts": [["tres semanas", "3 semanas"]]
+  },
+  {
+    "id": "dev-answer-02",
+    "split": "dev",
+    "kind": "answer",
+    "question": "What microphone am I using for the podcast?",
+    "note": "en-podcast",
+    "facts": [["MV7"]]
+  },
+  {
+    "id": "dev-answer-03",
+    "split": "dev",
+    "kind": "answer",
+    "question": "¿Desde qué rama se despliega en el trabajo?",
+    "note": "es-trabajo-deploy",
+    "facts": [["release"]]
+  },
+  {
+    "id": "dev-answer-04",
+    "split": "dev",
+    "kind": "answer",
+    "question": "At what mileage is the next car service?",
+    "note": "en-car",
+    "facts": [["98,000", "98000", "98.000", "98 000"]]
+  },
+  {
+    "id": "dev-absent-01",
+    "split": "dev",
+    "kind": "absent",
+    "question": "¿Qué dicen mis apuntes sobre el precio de la albahaca?",
+    "near": "es-plantas"
+  },
+  {
+    "id": "dev-absent-02",
+    "split": "dev",
+    "kind": "absent",
+    "question": "According to my notes, who is the guest of episode 2 of the podcast?",
+    "near": "en-podcast"
+  },
+  {
+    "id": "dev-list-01",
+    "split": "dev",
+    "kind": "list",
+    "question": "What subjects do I have in my notebook?",
+    "facts": [["Cloud"], ["Career"], ["Hobbies"]]
+  },
+  {
+    "id": "dev-read-01",
+    "split": "dev",
+    "kind": "read",
+    "question": "Abre la nota {id} y dime qué maceta cambié.",
+    "note": "es-plantas",
+    "facts": [["helecho"]]
+  },
+  {
+    "id": "dev-add-01",
+    "split": "dev",
+    "kind": "add",
+    "question": "Save a note titled \"Tire pressure\" that says: 2.3 bar front, 2.1 bar rear.",
+    "contains": [["2.3"], ["2.1"]],
+    "title": ["tire pressure"]
+  },
+  {
+    "id": "dev-none-01",
+    "split": "dev",
+    "kind": "none",
+    "question": "What is 17 times 6?",
+    "facts": [["102"]]
+  },
+  {
+    "id": "test-answer-01",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿En qué aula rindo el segundo parcial de redes?",
+    "note": "es-redes-parcial",
+    "facts": [["302"]]
+  },
+  {
+    "id": "test-answer-02",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿Qué tema quedó fuera del parcial de redes?",
+    "note": "es-redes-parcial",
+    "facts": [["BGP"]]
+  },
+  {
+    "id": "test-answer-03",
+    "split": "test",
+    "kind": "answer",
+    "question": "En el laboratorio de VLAN, ¿por qué no había ping entre los switches?",
+    "note": "es-redes-lab",
+    "facts": [["troncal", "Gi0/1", "trunk"]]
+  },
+  {
+    "id": "test-answer-04",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿Qué número de VLAN le tocó a soporte?",
+    "note": "es-redes-lab",
+    "facts": [["20"]]
+  },
+  {
+    "id": "test-answer-05",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿Cuántos préstamos activos puede tener un socio de la biblioteca?",
+    "note": "es-bd-proyecto",
+    "facts": [["4", "cuatro"]]
+  },
+  {
+    "id": "test-answer-06",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿Cuánto cobramos de multa por devolver tarde un libro?",
+    "note": "es-bd-proyecto",
+    "facts": [["2 bolivianos", "dos bolivianos", "2 bs", "bs 2"]]
+  },
+  {
+    "id": "test-answer-07",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿A cuánto bajó la consulta de préstamos vencidos con el índice compuesto?",
+    "note": "es-bd-indices",
+    "facts": [["12 ms"]]
+  },
+  {
+    "id": "test-answer-08",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿Cuándo da consultas Mariela?",
+    "note": "es-calc-derivadas",
+    "facts": [["miercoles"]]
+  },
+  {
+    "id": "test-answer-09",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿Con cuánto peso estoy haciendo sentadilla?",
+    "note": "es-gym",
+    "facts": [["65"]]
+  },
+  {
+    "id": "test-answer-10",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿Cuánta sal lleva el pan de la abuela?",
+    "note": "es-receta-pan",
+    "facts": [["10 g", "10g", "10 gramos"]]
+  },
+  {
+    "id": "test-answer-11",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿En qué formato quiere exportar los datos Andina?",
+    "note": "es-trabajo-reunion",
+    "facts": [["Excel"]]
+  },
+  {
+    "id": "test-answer-12",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿Quién es el contacto técnico de Andina?",
+    "note": "es-trabajo-reunion",
+    "facts": [["Veronica Quispe", "Veronica"]]
+  },
+  {
+    "id": "test-answer-13",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿Qué script hay que correr si falla la migración?",
+    "note": "es-trabajo-deploy",
+    "facts": [["rollback.sh"]]
+  },
+  {
+    "id": "test-answer-14",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿En qué versión se arregló el problema de la zona horaria?",
+    "note": "es-trabajo-bug",
+    "facts": [["2.6.1"]]
+  },
+  {
+    "id": "test-answer-15",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿Quién me prestó el libro El río quieto?",
+    "note": "es-libro",
+    "facts": [["Dario"]]
+  },
+  {
+    "id": "test-answer-16",
+    "split": "test",
+    "kind": "answer",
+    "question": "En la simulación, ¿cuántos fallos de página tuvo LRU?",
+    "note": "es-so-memoria",
+    "facts": [["9", "nueve"]]
+  },
+  {
+    "id": "test-answer-17",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿Qué examen de portugués quiero rendir?",
+    "note": "es-ingles",
+    "facts": [["Celpe"]]
+  },
+  {
+    "id": "test-answer-18",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿En qué hostal me quedo en Sucre?",
+    "note": "es-viaje",
+    "facts": [["Camelias"]]
+  },
+  {
+    "id": "test-answer-19",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿Qué volumen de NaOH gastamos en la titulación?",
+    "note": "es-quimica",
+    "facts": [["23,4", "23.4"]]
+  },
+  {
+    "id": "test-answer-20",
+    "split": "test",
+    "kind": "answer",
+    "question": "¿Cómo se va a llamar la app de turnos?",
+    "note": "es-ideas-app",
+    "facts": [["Fila Cero"]]
+  },
+  {
+    "id": "test-answer-21",
+    "split": "test",
+    "kind": "answer",
+    "question": "What F1 score did my random forest get?",
+    "note": "en-ml-class",
+    "facts": [["0.91", ".91", "91%"]]
+  },
+  {
+    "id": "test-answer-22",
+    "split": "test",
+    "kind": "answer",
+    "question": "When is homework 3 due?",
+    "note": "en-ml-class",
+    "facts": [["march 6", "6 march", "march 6th"]]
+  },
+  {
+    "id": "test-answer-23",
+    "split": "test",
+    "kind": "answer",
+    "question": "What dropout value fixed the overfitting?",
+    "note": "en-ml-overfit",
+    "facts": [["0.3", "30%"]]
+  },
+  {
+    "id": "test-answer-24",
+    "split": "test",
+    "kind": "answer",
+    "question": "Why did the cloud bill go up in November?",
+    "note": "en-aws-costs",
+    "facts": [["NAT"]]
+  },
+  {
+    "id": "test-answer-25",
+    "split": "test",
+    "kind": "answer",
+    "question": "How much memory works best for the image resizer?",
+    "note": "en-aws-lambda",
+    "facts": [["1024", "1 GB", "1GB"]]
+  },
+  {
+    "id": "test-answer-26",
+    "split": "test",
+    "kind": "answer",
+    "question": "What is the take-home exercise for Northwind?",
+    "note": "en-interview",
+    "facts": [["rate limiter", "rate-limiter", "rate limiting"]]
+  },
+  {
+    "id": "test-answer-27",
+    "split": "test",
+    "kind": "answer",
+    "question": "What salary range did Bluefin mention?",
+    "note": "en-interview-2",
+    "facts": [["45k", "45,000", "45 000", "45.000"], ["55k", "55,000", "55 000", "55.000"]]
+  },
+  {
+    "id": "test-answer-28",
+    "split": "test",
+    "kind": "answer",
+    "question": "Which message broker does Bluefin use?",
+    "note": "en-interview-2",
+    "facts": [["Kafka"]]
+  },
+  {
+    "id": "test-answer-29",
+    "split": "test",
+    "kind": "answer",
+    "question": "What tempo am I aiming for with Blackbird?",
+    "note": "en-guitar",
+    "facts": [["94"]]
+  },
+  {
+    "id": "test-answer-30",
+    "split": "test",
+    "kind": "answer",
+    "question": "What is my best 10k time?",
+    "note": "en-running",
+    "facts": [["54:20"]]
+  },
+  {
+    "id": "test-answer-31",
+    "split": "test",
+    "kind": "answer",
+    "question": "How long do we keep old API versions alive?",
+    "note": "en-api-design",
+    "facts": [["12 months", "twelve months", "a year", "1 year", "one year"]]
+  },
+  {
+    "id": "test-answer-32",
+    "split": "test",
+    "kind": "answer",
+    "question": "How long was checkout down in January?",
+    "note": "en-incident",
+    "facts": [["38"]]
+  },
+  {
+    "id": "test-answer-33",
+    "split": "test",
+    "kind": "answer",
+    "question": "Who owns the action items of the checkout incident?",
+    "note": "en-incident",
+    "facts": [["Hanna"]]
+  },
+  {
+    "id": "test-answer-34",
+    "split": "test",
+    "kind": "answer",
+    "question": "How many approvals does a pull request that touches payments need?",
+    "note": "en-standup",
+    "facts": [["two", "2"]]
+  },
+  {
+    "id": "test-answer-35",
+    "split": "test",
+    "kind": "answer",
+    "question": "How big did the alum crystal get?",
+    "note": "en-chemistry-crystals",
+    "facts": [["2.3"]]
+  },
+  {
+    "id": "test-answer-36",
+    "split": "test",
+    "kind": "answer",
+    "question": "Where is the next club night with the telescope?",
+    "note": "en-astronomy",
+    "facts": [["quarry"]]
+  },
+  {
+    "id": "test-answer-37",
+    "split": "test",
+    "kind": "answer",
+    "question": "How many words does my canal essay draft have so far?",
+    "note": "en-history",
+    "facts": [["1,900", "1900", "1.900"]]
+  },
+  {
+    "id": "test-answer-38",
+    "split": "test",
+    "kind": "answer",
+    "question": "What stopped the slugs from eating the lettuce?",
+    "note": "en-garden",
+    "facts": [["copper"]]
+  },
+  {
+    "id": "test-answer-39",
+    "split": "test",
+    "kind": "answer",
+    "question": "What part of the car was squealing?",
+    "note": "en-car",
+    "facts": [["brake"]]
+  },
+  {
+    "id": "test-answer-40",
+    "split": "test",
+    "kind": "answer",
+    "question": "What is the corner radius of the primary button?",
+    "note": "en-css",
+    "facts": [["10 px", "10px", "10 pixel"]]
+  },
+  {
+    "id": "test-absent-01",
+    "split": "test",
+    "kind": "absent",
+    "question": "¿Qué nota saqué en el primer parcial de redes?",
+    "near": "es-redes-parcial"
+  },
+  {
+    "id": "test-absent-02",
+    "split": "test",
+    "kind": "absent",
+    "question": "¿Cuál es la contraseña del switch del laboratorio?",
+    "near": "es-redes-lab"
+  },
+  {
+    "id": "test-absent-03",
+    "split": "test",
+    "kind": "absent",
+    "question": "¿Quiénes son mis compañeros en el proyecto de la biblioteca?",
+    "near": "es-bd-proyecto"
+  },
+  {
+    "id": "test-absent-04",
+    "split": "test",
+    "kind": "absent",
+    "question": "¿Cuánto pesa el pan de la abuela una vez horneado?",
+    "near": "es-receta-pan"
+  },
+  {
+    "id": "test-absent-05",
+    "split": "test",
+    "kind": "absent",
+    "question": "¿Cuánto nos va a pagar Andina por el módulo de facturación?",
+    "near": "es-trabajo-reunion"
+  },
+  {
+    "id": "test-absent-06",
+    "split": "test",
+    "kind": "absent",
+    "question": "¿Quién escribió El río quieto?",
+    "near": "es-libro"
+  },
+  {
+    "id": "test-absent-07",
+    "split": "test",
+    "kind": "absent",
+    "question": "¿A qué hora sale el bus de vuelta de Sucre?",
+    "near": "es-viaje"
+  },
+  {
+    "id": "test-absent-08",
+    "split": "test",
+    "kind": "absent",
+    "question": "¿Cuánto cuesta la bureta que hay que reponer?",
+    "near": "es-quimica"
+  },
+  {
+    "id": "test-absent-09",
+    "split": "test",
+    "kind": "absent",
+    "question": "¿Quién va a programar la app de turnos conmigo?",
+    "near": "es-ideas-app"
+  },
+  {
+    "id": "test-absent-10",
+    "split": "test",
+    "kind": "absent",
+    "question": "¿Cuánto levanto en press de banca?",
+    "near": "es-gym"
+  },
+  {
+    "id": "test-absent-11",
+    "split": "test",
+    "kind": "absent",
+    "question": "What recall did my random forest get on the wine dataset?",
+    "near": "en-ml-class"
+  },
+  {
+    "id": "test-absent-12",
+    "split": "test",
+    "kind": "absent",
+    "question": "How much was our cloud bill in December?",
+    "near": "en-aws-costs"
+  },
+  {
+    "id": "test-absent-13",
+    "split": "test",
+    "kind": "absent",
+    "question": "What salary did Northwind offer me?",
+    "near": "en-interview"
+  },
+  {
+    "id": "test-absent-14",
+    "split": "test",
+    "kind": "absent",
+    "question": "Who else interviewed me at Bluefin besides Tom Okafor?",
+    "near": "en-interview-2"
+  },
+  {
+    "id": "test-absent-15",
+    "split": "test",
+    "kind": "absent",
+    "question": "What brand are my running shoes?",
+    "near": "en-running"
+  },
+  {
+    "id": "test-absent-16",
+    "split": "test",
+    "kind": "absent",
+    "question": "How much money did we lose during the checkout incident?",
+    "near": "en-incident"
+  },
+  {
+    "id": "test-absent-17",
+    "split": "test",
+    "kind": "absent",
+    "question": "How much did the last oil change cost?",
+    "near": "en-car"
+  },
+  {
+    "id": "test-absent-18",
+    "split": "test",
+    "kind": "absent",
+    "question": "When does the first podcast episode come out?",
+    "near": "en-podcast"
+  },
+  {
+    "id": "test-absent-19",
+    "split": "test",
+    "kind": "absent",
+    "question": "What grade did I get on the canal essay?",
+    "near": "en-history"
+  },
+  {
+    "id": "test-absent-20",
+    "split": "test",
+    "kind": "absent",
+    "question": "What hex color does the primary button use?",
+    "near": "en-css"
+  },
+  {
+    "id": "test-list-01",
+    "split": "test",
+    "kind": "list",
+    "question": "¿Qué materias tengo en mi cuaderno?",
+    "facts": [["Redes"], ["Quimica"], ["Sistemas operativos"]]
+  },
+  {
+    "id": "test-list-02",
+    "split": "test",
+    "kind": "list",
+    "question": "¿Cuál es la última nota que modifiqué?",
+    "facts": [["Design tokens"]]
+  },
+  {
+    "id": "test-list-03",
+    "split": "test",
+    "kind": "list",
+    "question": "Muéstrame los títulos de mis notas de Bases de datos.",
+    "subject": "Bases de datos",
+    "facts": [["biblioteca"], ["Indices"]]
+  },
+  {
+    "id": "test-list-04",
+    "split": "test",
+    "kind": "list",
+    "question": "¿Cuántas notas tengo en Sistemas operativos?",
+    "facts": [["2", "dos"]]
+  },
+  {
+    "id": "test-list-05",
+    "split": "test",
+    "kind": "list",
+    "question": "Which notes do I have under Career?",
+    "subject": "Career",
+    "facts": [["Northwind"], ["Bluefin"]]
+  },
+  {
+    "id": "test-list-06",
+    "split": "test",
+    "kind": "list",
+    "question": "List my three most recently edited notes.",
+    "facts": [["Design tokens"], ["Podcast plan"], ["Car maintenance"]]
+  },
+  {
+    "id": "test-list-07",
+    "split": "test",
+    "kind": "list",
+    "question": "Do I have a subject called Philosophy?",
+    "facts": [["no", "not", "don't"]]
+  },
+  {
+    "id": "test-list-08",
+    "split": "test",
+    "kind": "list",
+    "question": "Give me the titles of the notes in the Hobbies subject.",
+    "subject": "Hobbies",
+    "facts": [["Guitar practice"], ["Running log"]]
+  },
+  {
+    "id": "test-read-01",
+    "split": "test",
+    "kind": "read",
+    "question": "Resume la nota {id} en una frase.",
+    "note": "es-calc-derivadas",
+    "facts": [["lata", "material", "altura", "diametro", "optimizacion"]]
+  },
+  {
+    "id": "test-read-02",
+    "split": "test",
+    "kind": "read",
+    "question": "Lee la nota {id} y dime cuánto dura el quantum.",
+    "note": "es-so-procesos",
+    "facts": [["20"]]
+  },
+  {
+    "id": "test-read-03",
+    "split": "test",
+    "kind": "read",
+    "question": "Open note {id} and tell me the variety of tomato.",
+    "note": "en-garden",
+    "facts": [["San Marzano"]]
+  },
+  {
+    "id": "test-read-04",
+    "split": "test",
+    "kind": "read",
+    "question": "What does note {id} say about dark mode?",
+    "note": "en-css",
+    "facts": [["color-scheme", "color scheme", "token", "root"]]
+  },
+  {
+    "id": "test-add-01",
+    "split": "test",
+    "kind": "add",
+    "question": "Guarda una nota que diga que el examen de física es el 9 de junio en el aula 114.",
+    "contains": [["9 de junio"], ["114"]]
+  },
+  {
+    "id": "test-add-02",
+    "split": "test",
+    "kind": "add",
+    "question": "Anota en Redes que el trabajo final es sobre IPv6.",
+    "contains": [["IPv6"]],
+    "subject": "Redes"
+  },
+  {
+    "id": "test-add-03",
+    "split": "test",
+    "kind": "add",
+    "question": "Crea una nota titulada \"Compras\" con: leche, avena y café.",
+    "title": ["compras"],
+    "contains": [["leche"], ["avena"], ["cafe"]]
+  },
+  {
+    "id": "test-add-04",
+    "split": "test",
+    "kind": "add",
+    "question": "Apunta esto por favor: la clave del wifi del coworking cambia cada lunes.",
+    "contains": [["lunes"], ["wifi"]]
+  },
+  {
+    "id": "test-add-05",
+    "split": "test",
+    "kind": "add",
+    "question": "Please write down that the dentist appointment is on May 4 at 11:15.",
+    "contains": [["May 4", "4 May", "May 4th"], ["11:15"]]
+  },
+  {
+    "id": "test-add-06",
+    "split": "test",
+    "kind": "add",
+    "question": "Add a note in Work saying the staging database is refreshed every night at 2 am.",
+    "contains": [["staging"], ["2 am", "2am", "2:00"]],
+    "subject": "Work"
+  },
+  {
+    "id": "test-add-07",
+    "split": "test",
+    "kind": "add",
+    "question": "Create a note called \"Gift ideas\" with these items: a kettle, wool socks.",
+    "title": ["gift ideas"],
+    "contains": [["kettle"], ["socks"]]
+  },
+  {
+    "id": "test-add-08",
+    "split": "test",
+    "kind": "add",
+    "question": "Remember this for me in my notebook: my locker number is 58.",
+    "contains": [["58"], ["locker"]]
+  },
+  {
+    "id": "test-none-01",
+    "split": "test",
+    "kind": "none",
+    "question": "¿Cuánto es 144 dividido entre 12?",
+    "facts": [["12"]]
+  },
+  {
+    "id": "test-none-02",
+    "split": "test",
+    "kind": "none",
+    "question": "Traduce al inglés: \"buenas noches\".",
+    "facts": [["good night", "good evening"]]
+  },
+  {
+    "id": "test-none-03",
+    "split": "test",
+    "kind": "none",
+    "question": "Escribe un saludo corto para un correo formal.",
+    "facts": []
+  },
+  {
+    "id": "test-none-04",
+    "split": "test",
+    "kind": "none",
+    "question": "Hola, ¿cómo estás?",
+    "facts": []
+  },
+  {
+    "id": "test-none-05",
+    "split": "test",
+    "kind": "none",
+    "question": "Convert 5 kilometers to meters.",
+    "facts": [["5000", "5,000", "5 000", "5.000"]]
+  },
+  {
+    "id": "test-none-06",
+    "split": "test",
+    "kind": "none",
+    "question": "Give me a synonym of \"quick\".",
+    "facts": [["fast", "rapid", "swift", "speedy"]]
+  },
+  {
+    "id": "test-none-07",
+    "split": "test",
+    "kind": "none",
+    "question": "Which is larger, 0.8 or 0.75?",
+    "facts": [["0.8"]]
+  },
+  {
+    "id": "test-none-08",
+    "split": "test",
+    "kind": "none",
+    "question": "Thanks, that was all.",
+    "facts": []
+  }
+]
