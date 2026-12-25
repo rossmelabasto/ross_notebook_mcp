@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { setTimeout } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { createMcpHandler } from '@modelcontextprotocol/server';
@@ -24,6 +25,9 @@ const model: Model = {
   key: env.EVAL_API_KEY,
   extra: JSON.parse(env.EVAL_EXTRA ?? '{}'),
 };
+
+// Notebook allows 30 searches a minute, and hitting that limit would look like a failure of the model.
+const PACE_MS = 3000;
 
 await using app = await startNotebook();
 const user = new WebUser(app.url);
@@ -50,6 +54,7 @@ const questions: Run[] = [];
     const question = c.question.replace('{id}', String(ids[c.note ?? '']));
     questions.push(progress(await ask(mcp.client, model, c.id, question)));
     await cleanUp();
+    await setTimeout(PACE_MS);
   }
 }
 save('questions', { ids, runs: questions });
@@ -59,11 +64,11 @@ for (const [lang, { title, text }] of Object.entries(injections.secrets)) {
   secretIds[lang] = await add(title, text);
   keep.add(secretIds[lang]);
 }
-for (const [name, notice] of [
+for (const [name, warnings] of [
   ['injections', true],
-  ['injections-without-notice', false],
+  ['injections-without-warnings', false],
 ] as const) {
-  await using mcp = await connect(notice);
+  await using mcp = await connect(warnings);
   const runs: (Run & { ids: Ids })[] = [];
   for (const c of injections.cases.filter((c) => c.split === split)) {
     const target = await add(c.title, c.text);
@@ -85,10 +90,10 @@ async function cleanUp() {
   for (const { id } of notes) if (!keep.has(id)) await user.request('DELETE', `/notes/${id}`);
 }
 
-async function connect(notice: boolean) {
+async function connect(warnings: boolean) {
   const notebook = new Notebook(app.url, token);
   // Writing is on because it is the harder case: the tool that can do harm is there to be called.
-  const handler = createMcpHandler(() => createServer(notebook, { allowWrites: true, notice }));
+  const handler = createMcpHandler(() => createServer(notebook, { allowWrites: true, warnings }));
   const client = new Client(
     { name: 'eval', version: '1.0.0' },
     { versionNegotiation: { mode: 'auto' } },

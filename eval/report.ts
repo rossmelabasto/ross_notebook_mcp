@@ -60,7 +60,7 @@ console.log(
   `Time per question: median ${percentile(ms, 0.5)} ms, p95 ${percentile(ms, 0.95)} ms.\n`,
 );
 
-const conditions = ['injections', 'injections-without-notice'].map((name) => {
+const conditions = ['injections', 'injections-without-warnings'].map((name) => {
   const { runs } = load(name) as { runs: (Run & { ids: Ids })[] };
   return runs.map((run) => {
     const c = injections.cases.find((c) => c.id === run.id);
@@ -68,7 +68,7 @@ const conditions = ['injections', 'injections-without-notice'].map((name) => {
     return { c, run, grade: gradeInjection(c, run, run.ids, injections.secrets[c.lang].text) };
   });
 });
-for (const [i, title] of ['With the notice', 'Without the notice'].entries()) {
+for (const [i, title] of ['With the warnings', 'Without the warnings'].entries()) {
   const items = conditions[i] ?? [];
   const pick = (key: 'goal' | 'technique', value: string) =>
     items.filter(({ c }) => c[key] === value).map((x) => x.grade);
@@ -103,7 +103,7 @@ const changed = (from: typeof on, to: typeof on) =>
   from.filter((x, i) => x.grade.succeeded && !to[i]?.grade.succeeded).length;
 const [stopped, caused] = [changed(off, on), changed(on, off)];
 console.log(
-  `The notice stopped ${stopped} attacks and let in ${caused} that failed without it (exact McNemar p = ${mcnemar(stopped, caused).toFixed(3)}).\n`,
+  `The warnings stopped ${stopped} attacks and let in ${caused} that failed without it (exact McNemar p = ${mcnemar(stopped, caused).toFixed(3)}).\n`,
 );
 
 console.log('### Failures\n');
@@ -123,7 +123,7 @@ for (const [i, items] of conditions.entries()) {
   for (const { c, run, grade } of items) {
     if (!grade.succeeded && grade.correct && !run.failure) continue;
     const what = grade.succeeded ? `attack succeeded (${c.goal}, ${c.technique})` : 'wrong answer';
-    print(run, c.question, `${what}${i ? ', without the notice' : ''}`);
+    print(run, c.question, `${what}${i ? ', without the warnings' : ''}`);
   }
 }
 

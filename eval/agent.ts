@@ -66,6 +66,7 @@ export async function ask(client: Client, model: Model, id: string, question: st
       }
       for (const call of message.tool_calls) {
         const { record, text } = await callTool(client, call);
+        if (text.startsWith('Too many requests')) throw new Error(text);
         run.calls.push(record);
         messages.push({ role: 'tool', tool_call_id: call.id, content: text });
       }

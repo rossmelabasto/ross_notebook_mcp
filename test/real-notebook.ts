@@ -68,7 +68,8 @@ export class WebUser {
     this.#url = url;
   }
 
-  async request(method: string, path: string, body?: object) {
+  // biome-ignore lint/suspicious/noExplicitAny: test helper, each caller knows the shape
+  async request(method: string, path: string, body?: object): Promise<any> {
     const response = await fetch(new URL(`/api${path}`, this.#url), {
       method,
       headers: { 'x-nb': '1', 'content-type': 'application/json', cookie: this.#cookie },
@@ -76,9 +77,13 @@ export class WebUser {
     });
     const cookie = response.headers.get('set-cookie');
     if (cookie) this.#cookie = cookie.split(';')[0] ?? '';
+    if (response.status === 429) {
+      const seconds = Number(response.headers.get('retry-after'));
+      await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+      return this.request(method, path, body);
+    }
     if (!response.ok) throw new Error(`${method} ${path}: ${response.status}`);
-    // biome-ignore lint/suspicious/noExplicitAny: test helper, each caller knows the shape
-    return (await response.json()) as any;
+    return response.json();
   }
 
   setup() {
